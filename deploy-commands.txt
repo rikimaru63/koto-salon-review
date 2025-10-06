@@ -1,0 +1,81 @@
+# デプロイ用コマンド集（コピペ用）
+
+# ========================================
+# 事前準備
+# ========================================
+
+# プロジェクトディレクトリに移動
+cd "C:\Users\admin\Desktop\開発\copy-of-kotoサロン-口コミ自動生成ツール"
+
+# 環境変数ファイルを作成
+copy .env.example .env
+
+# .envファイルを編集（メモ帳で開く）
+notepad .env
+# GEMINI_API_KEY=ここにAPIキーを貼り付け
+
+# ========================================
+# Vercelでデプロイする場合
+# ========================================
+
+# 1. Vercel CLIをインストール（初回のみ）
+npm install -g vercel
+
+# 2. ビルド実行
+npm run build
+
+# 3. Vercelにデプロイ
+vercel --prod
+
+# 環境変数を設定（デプロイ後）
+vercel env add GEMINI_API_KEY production
+
+# ========================================
+# Netlifyでデプロイする場合
+# ========================================
+
+# 1. Netlify CLIをインストール（初回のみ）
+npm install -g netlify-cli
+
+# 2. ビルド実行
+npm run build
+
+# 3. Netlifyにデプロイ
+netlify deploy --prod --dir=dist
+
+# ========================================
+# デバッグ・確認用
+# ========================================
+
+# ローカルで動作確認
+npm run dev
+# ブラウザで http://localhost:3000 を開く
+
+# ビルド結果の確認
+dir dist
+
+# 環境変数の確認
+echo %GEMINI_API_KEY%
+
+# ========================================
+# トラブルシューティング
+# ========================================
+
+# キャッシュクリア＆再インストール
+rmdir /s /q node_modules
+del package-lock.json
+npm install
+
+# ビルドエラーの詳細確認
+npm run build --verbose
+
+# ========================================
+# 管理者機能の確認URL
+# ========================================
+
+# ローカル環境
+http://localhost:3000/?admin=true
+
+# 本番環境（デプロイ後）
+https://your-app-name.vercel.app/?admin=true
+https://your-app-name.netlify.app/?admin=true
